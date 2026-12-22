@@ -26,20 +26,35 @@ function matches(when, answers) {
     Array.isArray(want) ? want.includes(answers[id]) : answers[id] === want);
 }
 
-export function visibleQuestions(machine, answers) {
-  // "when": show the question only in this case. "unless": hide it in this case.
-  return machine.questions.filter((q) =>
-    matches(q.when, answers) && !(q.unless && matches(q.unless, answers)));
+// Every question that applies, with its value. A kit (see "kits" in the machine file) can
+// answer a question itself ("answers") or keep only some of its options ("options").
+// The user's own answers are left alone, so they come back when another kit is chosen.
+export function activeQuestions(machine, answers) {
+  const kit = machine.kits?.[answers.kit] ?? {};
+  const all = { ...answers, ...kit.answers };
+  for (const [id, allowed] of Object.entries(kit.options ?? {}))
+    if (!allowed.includes(all[id])) all[id] = allowed[0];
+  // "when": ask the question only in this case. "unless": do not ask it in this case.
+  return machine.questions
+    .filter((q) => matches(q.when, all) && !(q.unless && matches(q.unless, all)))
+    .map((q) => ({
+      ...q,
+      value: all[q.id],
+      fixed: q.id in (kit.answers ?? {}),
+      options: kit.options?.[q.id] ? q.options.filter((o) => kit.options[q.id].includes(o.value)) : q.options,
+    }));
 }
 
-export function missingAnswers(machine, answers) {
-  return visibleQuestions(machine, answers).filter((q) => answers[q.id] === undefined);
-}
+export const answerLabel = (q) => q.options?.find((o) => o.value === q.value)?.label ?? (q.value ? "Yes" : "No");
+export const visibleQuestions = (machine, answers) => activeQuestions(machine, answers).filter((q) => !q.fixed);
+export const missingAnswers = (machine, answers) => activeQuestions(machine, answers).filter((q) => q.value === undefined);
 
 function wantedParts(machine, answers) {
   // Answers to hidden questions must not have any effect.
-  const active = Object.fromEntries(visibleQuestions(machine, answers).map((q) => [q.id, answers[q.id]]));
-  return machine.parts.filter((p) =>
+  const active = Object.fromEntries(activeQuestions(machine, answers).map((q) => [q.id, q.value]));
+  // "remove": file names of the parts this kit does not need.
+  const removed = machine.kits?.[active.kit]?.remove ?? [];
+  return machine.parts.filter((p) => !removed.includes(p.file.split("/").pop()) &&
     (p.category !== "cosmetic" || active.scope === "all") && matches(p.when, active));
 }
 
@@ -49,6 +64,7 @@ export const selectParts = (machine, answers) => wantedParts(machine, answers).f
 export const linkedParts = (machine, answers) => wantedParts(machine, answers).filter((p) => p.source.linkOnly);
 
 export function partName(part) {
+  if (part.name) return part.name; // for files whose own name says too little, like "mount.stl"
   return part.file.split("/").pop()
     .replace(/^\[[a-z]\]_/i, "").replace(/(_x\d+)?(_rev\w+)?\.stl$/i, "").replace(/_/g, " ");
 }

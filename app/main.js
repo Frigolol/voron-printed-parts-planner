@@ -1,4 +1,4 @@
-import { defaults, linkedParts, loadCatalog, missingAnswers, pageUrl, partName, selectParts, visibleQuestions } from "./rules.js";
+import { activeQuestions, answerLabel, defaults, linkedParts, loadCatalog, missingAnswers, pageUrl, partName, selectParts, visibleQuestions } from "./rules.js";
 import { buildZip, COLORS, loadMesh } from "./build.js";
 import { createViewer } from "./viewer.js";
 
@@ -25,23 +25,23 @@ function choices(q) {
         .map((o) => el("option", { value: o.value, textContent: o.label }));
       select.append(...(group ? [el("optgroup", { label: group }, ...options)] : options));
     }
-    select.value = answers[q.id];
+    select.value = q.value;
     return select;
   }
   return el("div", { className: "choices" }, ...q.options.map((o) =>
     el("label", { className: "choice" },
-      el("input", { type: "radio", name: q.id, value: o.value, checked: answers[q.id] === o.value, onchange: () => answer(q.id, o.value) }),
+      el("input", { type: "radio", name: q.id, value: o.value, checked: q.value === o.value, onchange: () => answer(q.id, o.value) }),
       el("span", { textContent: o.label }))));
 }
 
 function question(q) {
   if (q.type === "checkbox")
     return el("label", { className: "check" },
-      el("input", { type: "checkbox", name: q.id, checked: answers[q.id], onchange: (e) => answer(q.id, e.target.checked) }), q.label);
+      el("input", { type: "checkbox", name: q.id, checked: q.value, onchange: (e) => answer(q.id, e.target.checked) }), q.label);
   const box = q.display === "select"
     ? el("div", { className: "question" }, el("label", { className: "title", htmlFor: `q-${q.id}`, textContent: q.label }))
     : el("fieldset", { className: "question" }, el("legend", { className: "title", textContent: q.label }));
-  if (answers[q.id] === undefined) box.append(el("p", { className: "required", textContent: "Please choose one" }));
+  if (q.value === undefined) box.append(el("p", { className: "required", textContent: "Please choose one" }));
   box.append(choices(q));
   if (q.help) box.append(el("p", { className: "help", textContent: q.help }));
   return box;
@@ -56,6 +56,11 @@ function render() {
     if (!sections.has(q.section)) sections.set(q.section, el("section", {}, el("h2", { textContent: q.section })));
     sections.get(q.section).append(question(q));
   }
+  // What the kit already decides is shown once, below the kit question.
+  const fixed = activeQuestions(machine, answers).filter((q) => q.fixed);
+  if (fixed.length) sections.get("Machine").append(el("div", { className: "kit" },
+    el("p", { textContent: "Set by your kit:" }),
+    el("ul", {}, ...fixed.map((q) => el("li", { textContent: `${q.label}: ${answerLabel(q)}` })))));
   $("questions").replaceChildren(...sections.values());
   if (focusKey) {
     const again = focusKey.id ? $(focusKey.id)
@@ -85,9 +90,10 @@ function render() {
     const { author, license } = linked[0].source;
     $("linked").append(
       el("h3", { textContent: "Download separately" }),
-      el("p", {}, `These parts are by ${author}. Their `,
-        el("a", { href: license, target: "_blank", rel: "noopener", textContent: "license" }),
-        " does not allow us to include them in the 3MF files."),
+      el("p", {}, `You also need to print these parts by ${author}. `,
+        ...(license
+          ? ["Their ", el("a", { href: license, target: "_blank", rel: "noopener", textContent: "license" }), " does not allow us to include them in the 3MF files."]
+          : ["They are published without a license, so we cannot include them in the 3MF files."])),
       el("ul", {}, ...linked.map((p) => el("li", {},
         el("a", { href: pageUrl(p), target: "_blank", rel: "noopener", textContent: partName(p) }),
         el("span", { textContent: `${p.color} ×${p.qty}` })))));
@@ -139,8 +145,7 @@ async function onDownload() {
   render();
   try {
     // The answers are written at the top of the PDF.
-    const settings = visibleQuestions(machine, answers).map((q) =>
-      [q.label, q.options?.find((o) => o.value === answers[q.id])?.label ?? (answers[q.id] ? "Yes" : "No")]);
+    const settings = activeQuestions(machine, answers).map((q) => [q.label, answerLabel(q)]);
     const zip = await buildZip(prefix, parts, (done, total, text) => {
       $("bar").max = total;
       $("bar").value = done;

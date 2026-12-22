@@ -1,0 +1,6 @@
+{
+  "source": {"repo": "MotorDynamicsLab/Nitehawk-SB-V2", "commit": "b7ddf6b21aac42d22398ac7f91af9eabcaa3ff49", "author": "LDO Motors", "license": "Copyright LDO Motors, included with permission"},
+  "parts": [
+    {"file": "STLs/usb_adapter_mount_partial_cover.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}}
+  ]
+}

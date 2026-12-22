@@ -15,7 +15,7 @@
     {"file": "STLs/Gantry/X_Axis/XY_Joints/xy_left_upper.stl", "color": "primary", "qty": 1, "category": "functional"},
     {"file": "STLs/Gantry/X_Axis/XY_Joints/xy_right_lower.stl", "color": "primary", "qty": 1, "category": "functional"},
     {"file": "STLs/Gantry/X_Axis/XY_Joints/xy_right_upper.stl", "color": "primary", "qty": 1, "category": "functional"},
-    {"file": "STLs/Gantry/X_Axis/X_Carriage/probe_retainer_bracket.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "stock"}},
+    {"file": "STLs/Gantry/X_Axis/X_Carriage/probe_retainer_bracket.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "stock", "klicky": "no"}},
     {"file": "STLs/Gantry/X_Axis/X_Carriage/x_carriage_frame_left.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "stock"}},
     {"file": "STLs/Gantry/X_Axis/X_Carriage/x_carriage_frame_right.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "stock"}},
     {"file": "STLs/Gantry/ba_drive_units/[a]_cover_bearing_x2.stl", "color": "accent", "qty": 2, "category": "functional"},

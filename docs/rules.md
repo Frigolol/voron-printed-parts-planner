@@ -13,7 +13,14 @@ Every question of the app, its answers, and the parts that depend on it. ⭐ mar
 - No functional part depends on the size.
 
 **Q4 — Kit source?** LDO · Formbot · ⭐ Self-sourced
-- Effect on the parts: to be defined later.
+- **LDO** sets these answers, so they are not asked: Stealthburner + Clockwork 2.5, Revo Voron, Leviathan (no Raspberry Pi bracket), Adam Tech inlet, 4 mm deck supports, cable chain with 2-hole parts only, microswitch endstops. The X carriage is Stock or Chariot, without Tap.
+- Not printed with the LDO kit: `[a]_y_endstop_pod`.
+- Supplied by LDO, so not printed: `pcb_din_clip_x3`, `Leviathan_2pc`, `z_endstop`, `wago_221-412_mount`, `[c]_stealthburner_LED_diffuser`, `[a]_hall_effect_bracket_diy`, `psu_stabilizer_50mm`, `rs25_psu_bracket`.
+- Added for LDO: `usb_adapter_mount_partial_cover` from MotorDynamicsLab/Nitehawk-SB-V2, included with permission from LDO Motors (the repository has no license).
+- The LDO kit has a BigTreeTech touchscreen: with "All parts", `mount` and `[a]_faceplate` from "BTT Pi TFT4.3 Mount" in MotorDynamicsLab/LDOVoronTrident replace the mini12864 parts (`[a]_mini12864_case_front_insert`, `[a]_mini12864_case_hinge`, `mini12864_case_front`, `mini12864_case_rear`, `[a]_btt_knob_light_shield`).
+- Added for LDO with "All parts": `handlebar_spacer_x4` (4 pieces) from MotorDynamicsLab/LDOVoron2.
+- Not included from the LDO repository: `power_inlet_1.2mm`, `ldo_z_cable_anchor`, `ldo_deck_wire_cover_right`, `bed_wago_mount`.
+- **Formbot**: to be defined, same parts as Self-sourced for now.
 
 ## 2. Toolhead
 
@@ -66,11 +73,18 @@ Every question of the app, its answers, and the parts that depend on it. ⭐ mar
 
 ## 4. Carriage and probe
 
-**Q16 — X carriage?** ⭐ Stock Trident · Tap · Chariot
+**Q16 — X carriage?** ⭐ Stock · Tap · Chariot
 
 **Q17 — Tap sensor type?** *(Tap only, optional)* ⭐ OptoTap PCB · Wired optical sensor · Omron D2HW
 
 **Q18 — Chariot probe mount?** *(Chariot only, required)* Eddy current · Generic · Klicky · PINDA adapter
+
+**Klicky Probe?** *(Stock carriage, optional)* ⭐ No · Yes
+- Yes: `KlickyProbe_v2` and `Probe_Dock_v2.1` in accent, `KlickyProbe_AB_mount_v2` in primary. `probe_retainer_bracket` is not printed.
+- Chariot with the Klicky probe mount: `KlickyProbe_v2` and `Probe_Dock_v2.1` are added, without the AB mount.
+- Offered with both Stealthburner and Downdraft. Not offered with Tap. The magnet tools and KlickyNG are not included.
+
+**Klicky dock mount?** *(with Klicky)* ⭐ Fixed · Variable · Side left · Side right
 
 **Q19 — Chariot belt clip?** *(Chariot only, required)* Standard · With adhesion helper
 

@@ -1,0 +1,6 @@
+{
+  "source": {"repo": "MotorDynamicsLab/LDOVoron2", "commit": "1ef5e5e028bc6cc53ddea97bce2fd50fc772c46d"},
+  "parts": [
+    {"file": "STLs/handlebar_spacer_x4.stl", "color": "primary", "qty": 4, "category": "cosmetic", "when": {"kit": "ldo"}}
+  ]
+}

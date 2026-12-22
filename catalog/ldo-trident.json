@@ -1,0 +1,7 @@
+{
+  "source": {"repo": "MotorDynamicsLab/LDOVoronTrident", "commit": "1fcd7492a41ca0e4f203c24bbbc928dccb844047"},
+  "parts": [
+    {"file": "STLs/BTT Pi TFT4.3 Mount/mount.stl", "name": "BTT Pi TFT4.3 mount", "color": "primary", "qty": 1, "category": "cosmetic", "when": {"kit": "ldo"}},
+    {"file": "STLs/BTT Pi TFT4.3 Mount/[a]_faceplate.stl", "name": "BTT Pi TFT4.3 faceplate", "color": "accent", "qty": 1, "category": "cosmetic", "when": {"kit": "ldo"}}
+  ]
+}

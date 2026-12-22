@@ -1,13 +1,25 @@
 {
   "name": "Trident",
-  "partFiles": ["trident-parts.json", "stealthburner.json", "downdraft.json", "g2sa.json", "wwbmg.json", "wwg2.json", "sherpa-mini.json", "tap.json", "chariot.json", "controllers.json"],
+  "partFiles": ["trident-parts.json", "stealthburner.json", "downdraft.json", "g2sa.json", "wwbmg.json", "wwg2.json", "sherpa-mini.json", "tap.json", "chariot.json", "klicky.json", "controllers.json", "ldo-nitehawk.json", "ldo-trident.json", "ldo-voron2.json"],
+  "kits": {
+    "ldo": {
+      "answers": {"toolhead": "stealthburner", "hotend": "revo_voron", "mcu": "ldo_leviathan", "inlet": "adamtech", "deck": "4mm", "cable": "chain", "chain": "2hole", "endstops": "microswitch"},
+      "options": {"carriage": ["stock", "chariot"]},
+      "remove": [
+        "[a]_y_endstop_pod.stl", "pcb_din_clip_x3.stl", "Leviathan_2pc.stl", "z_endstop.stl",
+        "wago_221-412_mount.stl", "[c]_stealthburner_LED_diffuser.stl",
+        "[a]_hall_effect_bracket_diy.stl", "psu_stabilizer_50mm.stl", "rs25_psu_bracket.stl",
+        "[a]_mini12864_case_front_insert.stl", "[a]_mini12864_case_hinge.stl", "mini12864_case_front.stl", "mini12864_case_rear.stl", "[a]_btt_knob_light_shield.stl"
+      ]
+    }
+  },
   "questions": [
     {"id": "scope", "section": "Machine", "label": "Which parts do you want?", "default": "functional", "options": [
       {"value": "functional", "label": "Functional parts only"}, {"value": "all", "label": "All parts (functional + cosmetic)"}]},
     {"id": "size", "section": "Machine", "label": "Build size", "default": "300", "when": {"scope": "all"}, "options": [
       {"value": "250", "label": "250 mm"}, {"value": "300", "label": "300 mm"}, {"value": "350", "label": "350 mm"}]},
     {"id": "kit", "section": "Machine", "label": "Kit source", "default": "self",
-      "help": "Kit-specific changes are not available yet: every choice gives the same parts for now.", "options": [
+      "help": "Formbot gives the same parts as Self-sourced for now.", "options": [
       {"value": "ldo", "label": "LDO"}, {"value": "formbot", "label": "Formbot"}, {"value": "self", "label": "Self-sourced"}]},
 
     {"id": "toolhead", "section": "Toolhead", "label": "Toolhead", "default": "stealthburner", "options": [
@@ -68,11 +80,15 @@
       {"value": "3mm", "label": "3 mm"}, {"value": "4mm", "label": "4 mm"}]},
 
     {"id": "carriage", "section": "Carriage and probe", "label": "X carriage", "default": "stock", "options": [
-      {"value": "stock", "label": "Stock Trident"}, {"value": "tap", "label": "Tap"}, {"value": "chariot", "label": "Chariot"}]},
+      {"value": "stock", "label": "Stock"}, {"value": "tap", "label": "Tap"}, {"value": "chariot", "label": "Chariot"}]},
     {"id": "tap_sensor", "section": "Carriage and probe", "label": "Tap sensor", "help": "Optional. Keep OptoTap PCB if you are not sure.", "default": "optotap", "when": {"carriage": "tap"}, "options": [
       {"value": "optotap", "label": "OptoTap PCB"}, {"value": "wired", "label": "Wired optical sensor"}, {"value": "d2hw", "label": "Omron D2HW"}]},
     {"id": "chariot_probe", "section": "Carriage and probe", "label": "Chariot probe mount", "when": {"carriage": "chariot"}, "options": [
       {"value": "eddy_current", "label": "Eddy current"}, {"value": "generic", "label": "Generic"}, {"value": "klicky", "label": "Klicky"}, {"value": "pinda_adapter", "label": "PINDA adapter"}]},
+    {"id": "klicky", "section": "Carriage and probe", "label": "Klicky Probe", "help": "Optional. Replaces the stock probe.", "default": "no", "when": {"carriage": "stock"}, "options": [
+      {"value": "no", "label": "No"}, {"value": "yes", "label": "Yes"}]},
+    {"id": "klicky_dock", "section": "Carriage and probe", "label": "Klicky dock mount", "default": "fixed", "when": [{"carriage": "stock", "klicky": "yes"}, {"carriage": "chariot", "chariot_probe": "klicky"}], "options": [
+      {"value": "fixed", "label": "Fixed"}, {"value": "variable", "label": "Variable"}, {"value": "left", "label": "Side left"}, {"value": "right", "label": "Side right"}]},
     {"id": "belt_clip", "section": "Carriage and probe", "label": "Chariot belt clip", "when": {"carriage": "chariot"}, "options": [
       {"value": "standard", "label": "Standard"}, {"value": "helper", "label": "With adhesion helper"}]},
 

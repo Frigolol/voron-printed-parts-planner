@@ -68,5 +68,8 @@ The STL files are not stored here. The app downloads them from their authors:
 | [Wristwatch BMG](https://github.com/bythorsthunder/Voron_Mods) | bythorsthunder | GPL-3.0 |
 | [WristWatch G2](https://github.com/tetsu97/WristWatch-G2-Extruder) | tetsu97 | GPL-3.0 |
 | [Sherpa Mini](https://github.com/Annex-Engineering/Sherpa_Mini-Extruder) | Annex Engineering | [Annex license](https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement), non-commercial, used with permission |
+| [Klicky Probe](https://github.com/jlas1/Klicky-Probe) | jlas1 | GPL-3.0 |
+| [LDO Voron Trident](https://github.com/MotorDynamicsLab/LDOVoronTrident), [LDO Voron 2](https://github.com/MotorDynamicsLab/LDOVoron2) (LDO kit) | LDO Motors | GPL-3.0 |
+| [Nitehawk-SB V2](https://github.com/MotorDynamicsLab/Nitehawk-SB-V2) (LDO kit) | LDO Motors | No public license, used with permission |
 
 The code of this app is under [GPL-3.0](LICENSE).
