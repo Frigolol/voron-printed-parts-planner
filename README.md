@@ -1,8 +1,8 @@
-# Voron Print Planner
+# Voron Printed Parts Planner
 
 Answer a few questions about your Voron and download the printed parts you need, ready for PrusaSlicer.
 
-**Open the app: https://frigolol.github.io/voron-print-planner/**
+**Open the app: https://frigolol.github.io/voron-printed-parts-planner/**
 
 Nothing to install. It runs in your browser and works on Windows, macOS, Linux and phones.
 
@@ -30,7 +30,7 @@ This is an independent community tool, not an official Voron Design project. Com
 
 ## Report a mistake
 
-[Open an issue](https://github.com/Frigolol/voron-print-planner/issues) and tell us your answers, plus the part that is missing, extra, or in the wrong color or quantity.
+[Open an issue](https://github.com/Frigolol/voron-printed-parts-planner/issues) and tell us your answers, plus the part that is missing, extra, or in the wrong color or quantity.
 
 ## Change the parts or the questions
 

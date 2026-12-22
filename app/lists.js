@@ -66,7 +66,7 @@ export function makePdf({ title, date, settings, groups }) {
   }
   pages.forEach((page, i) => {
     out = page; y = 32;
-    text(PAGE.margin, 8, "Voron Print Planner", { gray: 0.5 });
+    text(PAGE.margin, 8, "Voron Printed Parts Planner", { gray: 0.5 });
     text(PAGE.w - PAGE.margin - 50, 8, `Page ${i + 1} of ${pages.length}`, { gray: 0.5 });
   });
 
@@ -75,7 +75,7 @@ export function makePdf({ title, date, settings, groups }) {
     `<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_, i) => `${6 + i * 2} 0 R`).join(" ")}]>>`,
     "<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>",
     "<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>",
-    `<</Title ${pdfText(title)}/Creator(Voron Print Planner)>>`,
+    `<</Title ${pdfText(title)}/Creator(Voron Printed Parts Planner)>>`,
     ...pages.flatMap((page, i) => {
       const content = page.join("\n");
       return [

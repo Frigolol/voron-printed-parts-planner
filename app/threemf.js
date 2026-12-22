@@ -32,7 +32,7 @@ function* model(title, items) {
   yield `<?xml version="1.0" encoding="UTF-8"?>
 <model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">
 <metadata name="Title">${xml(title)}</metadata>
-<metadata name="Application">Voron Print Planner</metadata>
+<metadata name="Application">Voron Printed Parts Planner</metadata>
 <metadata name="LicenseTerms">${xml([...new Set(items.map((i) => `${i.origin} (${i.license})`))].join(", "))}</metadata>
 <resources>
 `;
