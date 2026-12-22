@@ -77,7 +77,7 @@ Every question of the app, its answers, and the parts that depend on it. ⭐ mar
 
 **Q17 — Tap sensor type?** *(Tap only, optional)* ⭐ OptoTap PCB · Wired optical sensor · Omron D2HW
 
-**Q18 — Chariot probe mount?** *(Chariot only, required)* Eddy current · Generic · Klicky · PINDA adapter
+**Q18 — Chariot probe mount?** *(Chariot only)* ⭐ Eddy current · Generic · Klicky · PINDA adapter
 
 **Klicky Probe?** *(Stock carriage, optional)* ⭐ No · Yes
 - Yes: `KlickyProbe_v2` and `Probe_Dock_v2.1` in accent, `KlickyProbe_AB_mount_v2` in primary. `probe_retainer_bracket` is not printed.

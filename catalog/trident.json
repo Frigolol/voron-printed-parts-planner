@@ -83,7 +83,7 @@
       {"value": "stock", "label": "Stock"}, {"value": "tap", "label": "Tap"}, {"value": "chariot", "label": "Chariot"}]},
     {"id": "tap_sensor", "section": "Carriage and probe", "label": "Tap sensor", "help": "Optional. Keep OptoTap PCB if you are not sure.", "default": "optotap", "when": {"carriage": "tap"}, "options": [
       {"value": "optotap", "label": "OptoTap PCB"}, {"value": "wired", "label": "Wired optical sensor"}, {"value": "d2hw", "label": "Omron D2HW"}]},
-    {"id": "chariot_probe", "section": "Carriage and probe", "label": "Chariot probe mount", "when": {"carriage": "chariot"}, "options": [
+    {"id": "chariot_probe", "section": "Carriage and probe", "label": "Chariot probe mount", "default": "eddy_current", "when": {"carriage": "chariot"}, "options": [
       {"value": "eddy_current", "label": "Eddy current"}, {"value": "generic", "label": "Generic"}, {"value": "klicky", "label": "Klicky"}, {"value": "pinda_adapter", "label": "PINDA adapter"}]},
     {"id": "klicky", "section": "Carriage and probe", "label": "Klicky Probe", "help": "Optional. Replaces the stock probe.", "default": "no", "when": {"carriage": "stock"}, "options": [
       {"value": "no", "label": "No"}, {"value": "yes", "label": "Yes"}]},
