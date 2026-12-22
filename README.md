@@ -53,7 +53,7 @@ All Voron knowledge is in the `catalog` folder. You do not need to touch the cod
 
 Each source has a fixed `commit`, so a change in the original repository never changes the results by surprise. To update a source, change its `commit` and check the parts.
 
-The rules agreed so far are written in French in [docs/rules.fr.md](docs/rules.fr.md).
+Every question and rule is described in [docs/rules.md](docs/rules.md).
 
 To try your changes, run `python -m http.server` in this folder and open http://localhost:8000.
 
