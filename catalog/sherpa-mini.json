@@ -1,0 +1,9 @@
+{
+  "source": {"repo": "Annex-Engineering/Sherpa_Mini-Extruder", "commit": "e95e98dcb83f523c33f022acfd5be4893082ae3c", "author": "Annex Engineering", "license": "https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement", "licenseFile": "https://raw.githubusercontent.com/Annex-Engineering/ANNEX-Engineering-License-Agreement/3d70dee4f4bbef3ab149159d68260d5b848d1152/LICENSE.md"},
+  "parts": [
+    {"file": "STLs/housing_core_x1_rev16.STL", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "sherpa_mini"}},
+    {"file": "STLs/housing_rear_x1_rev17.STL", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "sherpa_mini"}},
+    {"file": "STLs/[a]_housing_front_x1_rev15.STL", "color": "accent", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "sherpa_mini"}},
+    {"file": "STLs/[a]_idler_arm_long_x1_rev16a.STL", "color": "accent", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "sherpa_mini"}}
+  ]
+}

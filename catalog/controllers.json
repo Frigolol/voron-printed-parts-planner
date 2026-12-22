@@ -1,0 +1,20 @@
+{
+  "source": {"repo": "VoronDesign/Voron-Parts", "commit": "329761a3520e32f7e60ab69eedcafac8b41be841"},
+  "parts": [
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/Kraken_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_kraken"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/Manta_E3_EZ_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_manta_e3_ez"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/Manta_M4P_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_manta_m4p"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/Manta_M5P_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_manta_m5p"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/Manta_M8P_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_manta_m8p"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/SKR_3_EZ_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_skr_3_ez"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/SKR_Mini_E3_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_skr_mini_e3"}},
+    {"file": "DIN_Mounts/Controllers/Bigtreetech/SKRat_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "bigtreetech_skrat"}},
+    {"file": "DIN_Mounts/Controllers/Duet3D/Duet3_3HC_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "duet3d_duet3_3hc"}},
+    {"file": "DIN_Mounts/Controllers/Duet3D/Duet3_6HC_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "duet3d_duet3_6hc"}},
+    {"file": "DIN_Mounts/Controllers/LDO/Leviathan_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "ldo_leviathan"}},
+    {"file": "DIN_Mounts/Controllers/Makerbase/MKS_SKIPR_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "makerbase_mks_skipr"}},
+    {"file": "DIN_Mounts/Controllers/Makerbase/Monster8_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "makerbase_monster8"}},
+    {"file": "DIN_Mounts/Controllers/Mellow/Fly_Gemini_V2_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "mellow_fly_gemini_v2"}},
+    {"file": "DIN_Mounts/Controllers/Mellow/Fly_Super8_2pc.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"mcu": "mellow_fly_super8"}}
+  ]
+}

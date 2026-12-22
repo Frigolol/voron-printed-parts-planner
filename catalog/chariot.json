@@ -1,0 +1,14 @@
+{
+  "source": {"repo": "VoronDesign/voron-chariot", "commit": "958687eccada8d0b1a39d7a0e80885c58e64590f"},
+  "parts": [
+    {"file": "STLs/[a]_belt_clip.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"carriage": "chariot", "belt_clip": "standard"}},
+    {"file": "STLs/[a]_belt_clip_adhesion_helper.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"carriage": "chariot", "belt_clip": "helper"}},
+    {"file": "STLs/carriage_clamps/carriage_clamp_00i.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "chariot"}},
+    {"file": "STLs/front_plate.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "chariot"}},
+    {"file": "STLs/main_carriage_mount.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "chariot"}},
+    {"file": "STLs/probe_mounts/[a]_probe_mount_eddy_current.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"carriage": "chariot", "chariot_probe": "eddy_current"}},
+    {"file": "STLs/probe_mounts/[a]_probe_mount_generic.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"carriage": "chariot", "chariot_probe": "generic"}},
+    {"file": "STLs/probe_mounts/[a]_probe_mount_klicky.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"carriage": "chariot", "chariot_probe": "klicky"}},
+    {"file": "STLs/probe_mounts/[a]_probe_mount_pinda_adapter.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"carriage": "chariot", "chariot_probe": "pinda_adapter"}}
+  ]
+}

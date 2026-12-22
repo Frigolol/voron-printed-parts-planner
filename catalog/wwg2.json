@@ -1,0 +1,8 @@
+{
+  "source": {"repo": "tetsu97/WristWatch-G2-Extruder", "commit": "8b24c22c8f4301a6d1c691f4ccfa295f3dcf43f3"},
+  "parts": [
+    {"file": "STLs/Rear_Plate.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "wwg2"}},
+    {"file": "STLs/Tension_Arm_with_Support.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "wwg2"}},
+    {"file": "STLs/Knob_big.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "wwg2"}}
+  ]
+}

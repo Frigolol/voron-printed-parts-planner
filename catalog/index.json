@@ -1,0 +1,6 @@
+{
+  "machines": [
+    {"id": "trident", "label": "Voron Trident", "file": "trident.json"}
+  ],
+  "comingSoon": ["Voron 2.4", "Voron 0.2"]
+}

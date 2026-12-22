@@ -1,0 +1,10 @@
+{
+  "source": {"repo": "JaredC01/Galileo2", "commit": "98f8a37944d7277cd37231776400553cc402219f"},
+  "parts": [
+    {"file": "galileo2_standalone/STL/[a]_front_plate_orbiter2_mount_x1.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "g2sa"}},
+    {"file": "galileo2_standalone/STL/[a]_rear_plate_g2_x1.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "g2sa"}},
+    {"file": "galileo2_standalone/STL/[a]_tensioner_arm_x1.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "g2sa"}},
+    {"file": "galileo2_standalone/STL/main_body_ECAS_orbiter2_mount_x1.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "g2sa"}},
+    {"file": "galileo2_standalone/STL/extruder_knob_x1.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "g2sa"}}
+  ]
+}

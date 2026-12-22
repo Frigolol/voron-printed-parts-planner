@@ -1,0 +1,95 @@
+{
+  "name": "Trident",
+  "partFiles": ["trident-parts.json", "stealthburner.json", "downdraft.json", "g2sa.json", "wwbmg.json", "wwg2.json", "sherpa-mini.json", "tap.json", "chariot.json", "controllers.json"],
+  "questions": [
+    {"id": "scope", "section": "Machine", "label": "Which parts do you want?", "default": "functional", "options": [
+      {"value": "functional", "label": "Functional parts only"}, {"value": "all", "label": "All parts (functional + cosmetic)"}]},
+    {"id": "size", "section": "Machine", "label": "Build size", "default": "300", "when": {"scope": "all"}, "options": [
+      {"value": "250", "label": "250 mm"}, {"value": "300", "label": "300 mm"}, {"value": "350", "label": "350 mm"}]},
+    {"id": "kit", "section": "Machine", "label": "Kit source", "default": "self",
+      "help": "Kit-specific changes are not available yet: every choice gives the same parts for now.", "options": [
+      {"value": "ldo", "label": "LDO"}, {"value": "formbot", "label": "Formbot"}, {"value": "self", "label": "Self-sourced"}]},
+
+    {"id": "toolhead", "section": "Toolhead", "label": "Toolhead", "default": "stealthburner", "options": [
+      {"value": "stealthburner", "label": "Stealthburner + Clockwork 2.5"}, {"value": "downdraft", "label": "Downdraft"}]},
+    {"id": "hotend", "section": "Toolhead", "label": "Hotend", "when": {"toolhead": "stealthburner"}, "default": "revo_voron", "display": "select", "options": [
+      {"value": "revo_voron", "label": "Revo Voron", "group": "E3D"},
+      {"value": "revo_micro", "label": "Revo Micro", "group": "E3D"},
+      {"value": "v6_r6", "label": "Revo Six / V6", "group": "E3D"},
+      {"value": "dragon", "label": "Dragon", "group": "Phaetus"},
+      {"value": "rapido", "label": "Rapido", "group": "Phaetus"},
+      {"value": "rapido_v2", "label": "Rapido V2", "group": "Phaetus"},
+      {"value": "phaetus_bmo", "label": "BMO", "group": "Phaetus"},
+      {"value": "phaetus_bms6", "label": "BMS 6", "group": "Phaetus"},
+      {"value": "phaetus_bms7", "label": "BMS 7", "group": "Phaetus"},
+      {"value": "chube_compact", "label": "Chube Compact", "group": "Other"}]},
+    {"id": "dd_hotend", "section": "Toolhead", "label": "Hotend", "default": "revo_voron", "display": "select", "when": {"toolhead": "downdraft"}, "options": [
+      {"value": "revo_voron", "label": "Revo Voron"}, {"value": "revo_volcano", "label": "Revo Voron Volcano"}, {"value": "dragon", "label": "Dragon"}, {"value": "dragon_ace", "label": "Dragon Ace"}, {"value": "dragon_ace_mze", "label": "Dragon Ace + MZE"}, {"value": "dragon_rapido_uhf", "label": "Dragon UHF / Rapido UHF"}, {"value": "rapido_hf", "label": "Rapido HF / Dragon Volcano"}, {"value": "rapido_x", "label": "Rapido X"}, {"value": "goliath", "label": "Goliath / CHC XL"}, {"value": "chube_compact", "label": "Chube Compact"}, {"value": "tz_v6", "label": "TZ-V6 v2"}, {"value": "tricorn_short", "label": "Tricorn Air Short"}, {"value": "tricorn_long", "label": "Tricorn Air Long"}]},
+    {"id": "fans", "section": "Toolhead", "label": "Part cooling fans", "default": "4010", "when": {"toolhead": "downdraft"}, "options": [
+      {"value": "4010", "label": "Dual 4010"}, {"value": "5015", "label": "Dual 5015"}]},
+    {"id": "extruder", "section": "Toolhead", "label": "Extruder", "default": "orbiter_v2", "display": "select", "when": {"toolhead": "downdraft"}, "options": [
+      {"value": "orbiter_v2", "label": "Orbiter v2"}, {"value": "g2sa", "label": "G2SA"}, {"value": "wwbmg", "label": "WWBMG"}, {"value": "wwg2", "label": "WWG2"}, {"value": "roto_vitamins", "label": "E3D Roto Vitamins"}, {"value": "lgx_lite", "label": "LGX Lite"}, {"value": "sherpa_mini", "label": "Sherpa Mini"}, {"value": "other", "label": "Other with Orbiter v2 mount"}]},
+    {"id": "logo_led", "section": "Toolhead", "label": "Logo LED", "default": "neopixel", "when": {"toolhead": "downdraft"}, "options": [
+      {"value": "neopixel", "label": "Neopixel"}, {"value": "barf", "label": "BARF"}, {"value": "none", "label": "None"}]},
+    {"id": "nozzle_led", "section": "Toolhead", "label": "Nozzle LED", "default": "x2", "when": {"toolhead": "downdraft"}, "options": [
+      {"value": "x1", "label": "1 Neopixel"}, {"value": "x2", "label": "2 Neopixels"}, {"value": "strip", "label": "LED strip"}, {"value": "none", "label": "None"}]},
+
+    {"id": "mcu", "section": "Electronics", "label": "Main controller (MCU)", "default": "bigtreetech_octopus", "display": "select", "options": [
+      {"value": "bigtreetech_octopus", "label": "Octopus", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_skr", "label": "SKR", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_skr_pro", "label": "SKR Pro", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_skr_3_ez", "label": "SKR 3 EZ", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_skr_mini_e3", "label": "SKR Mini E3", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_skrat", "label": "SKRat", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_gtr", "label": "GTR", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_kraken", "label": "Kraken", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_manta_e3_ez", "label": "Manta E3 EZ", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_manta_m4p", "label": "Manta M4P", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_manta_m5p", "label": "Manta M5P", "group": "BIGTREETECH"},
+      {"value": "bigtreetech_manta_m8p", "label": "Manta M8P", "group": "BIGTREETECH"},
+      {"value": "fysetc_spider", "label": "Spider", "group": "FYSETC"},
+      {"value": "fysetc_s6", "label": "S6", "group": "FYSETC"},
+      {"value": "fysetc_bigdipper", "label": "Big Dipper", "group": "FYSETC"},
+      {"value": "ldo_leviathan", "label": "Leviathan", "group": "LDO"},
+      {"value": "duet3d_duet2_duet3mini5", "label": "Duet 2 / Duet 3 Mini 5+", "group": "Duet3D"},
+      {"value": "duet3d_duet3_6hc", "label": "Duet 3 6HC", "group": "Duet3D"},
+      {"value": "duet3d_duet3_3hc", "label": "Duet 3 3HC", "group": "Duet3D"},
+      {"value": "makerbase_mks_skipr", "label": "MKS SKIPR", "group": "Makerbase"},
+      {"value": "makerbase_monster8", "label": "MKS Monster8", "group": "Makerbase"},
+      {"value": "mellow_fly_gemini_v2", "label": "Fly Gemini V2", "group": "Mellow"},
+      {"value": "mellow_fly_super8", "label": "Fly Super8", "group": "Mellow"},
+      {"value": "none", "label": "Other / none", "group": "Other"}]},
+    {"id": "host", "section": "Electronics", "label": "Host computer", "default": "rpi",
+      "unless": {"mcu": ["bigtreetech_manta_e3_ez", "bigtreetech_manta_m4p", "bigtreetech_manta_m5p", "bigtreetech_manta_m8p", "ldo_leviathan"]}, "options": [
+      {"value": "rpi", "label": "Raspberry Pi"}, {"value": "none", "label": "None / built into the MCU"}]},
+    {"id": "inlet", "section": "Electronics", "label": "AC power inlet", "default": "filtered", "options": [
+      {"value": "filtered", "label": "Filtered"}, {"value": "adamtech", "label": "Adam Tech"}]},
+    {"id": "deck", "section": "Electronics", "label": "Electronics deck supports", "default": "3mm", "options": [
+      {"value": "3mm", "label": "3 mm"}, {"value": "4mm", "label": "4 mm"}]},
+
+    {"id": "carriage", "section": "Carriage and probe", "label": "X carriage", "default": "stock", "options": [
+      {"value": "stock", "label": "Stock Trident"}, {"value": "tap", "label": "Tap"}, {"value": "chariot", "label": "Chariot"}]},
+    {"id": "tap_sensor", "section": "Carriage and probe", "label": "Tap sensor", "help": "Optional. Keep OptoTap PCB if you are not sure.", "default": "optotap", "when": {"carriage": "tap"}, "options": [
+      {"value": "optotap", "label": "OptoTap PCB"}, {"value": "wired", "label": "Wired optical sensor"}, {"value": "d2hw", "label": "Omron D2HW"}]},
+    {"id": "chariot_probe", "section": "Carriage and probe", "label": "Chariot probe mount", "when": {"carriage": "chariot"}, "options": [
+      {"value": "eddy_current", "label": "Eddy current"}, {"value": "generic", "label": "Generic"}, {"value": "klicky", "label": "Klicky"}, {"value": "pinda_adapter", "label": "PINDA adapter"}]},
+    {"id": "belt_clip", "section": "Carriage and probe", "label": "Chariot belt clip", "when": {"carriage": "chariot"}, "options": [
+      {"value": "standard", "label": "Standard"}, {"value": "helper", "label": "With adhesion helper"}]},
+
+    {"id": "cable", "section": "Cable management", "label": "Toolhead cable management", "default": "chain", "options": [
+      {"value": "chain", "label": "Cable chain"}, {"value": "umbilical", "label": "Umbilical"}]},
+    {"id": "chain", "section": "Cable management", "label": "Cable chain type", "help": "If you don't know, both versions are included.", "default": "unknown", "options": [
+      {"value": "2hole", "label": "2-hole"}, {"value": "3hole", "label": "3-hole"}, {"value": "unknown", "label": "I don't know"}]},
+    {"id": "board_chain", "section": "Cable management", "label": "Toolhead board", "default": "36mm", "help": "Two-part Stealthburner boards do not fit Downdraft with a cable chain.", "when": {"toolhead": "downdraft", "cable": "chain"}, "options": [
+      {"value": "36mm", "label": "36 mm board"}, {"value": "sb_single", "label": "Single Stealthburner or Afterburner board"}, {"value": "none", "label": "None"}]},
+    {"id": "board_umbilical", "section": "Cable management", "label": "Toolhead board", "default": "36mm", "when": {"toolhead": "downdraft", "cable": "umbilical"}, "options": [
+      {"value": "36mm", "label": "36 mm board"}, {"value": "sb_btt", "label": "Two-part Stealthburner board (BTT)"}, {"value": "sb_other", "label": "Two-part Stealthburner board (other)"}]},
+    {"id": "relief", "section": "Cable management", "label": "Umbilical strain relief", "default": "standard", "when": {"toolhead": "downdraft", "cable": "umbilical"}, "options": [
+      {"value": "standard", "label": "Standard"}, {"value": "pug", "label": "PUG"}]},
+    {"id": "pug_side", "section": "Cable management", "label": "PUG side", "when": {"toolhead": "downdraft", "cable": "umbilical", "relief": "pug", "extruder": ["lgx_lite", "sherpa_mini", "other", "roto_vitamins"]}, "options": [
+      {"value": "left", "label": "Left"}, {"value": "right", "label": "Right"}]},
+
+    {"id": "endstops", "section": "Endstops", "label": "XY endstops", "default": "microswitch", "options": [
+      {"value": "microswitch", "label": "Microswitch"}, {"value": "sensorless", "label": "Sensorless"}]}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "source": {"repo": "bythorsthunder/Voron_Mods", "commit": "7be44f0a8e23e4b8d938e2354b8bfd3ad595644b"},
+  "parts": [
+    {"file": "Wristwatch_Extruder_BMG/STLs/WW_BMG_Main_Body_ECAS.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "wwbmg"}},
+    {"file": "Wristwatch_Extruder_BMG/STLs/WW_BMG_Backplate.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "wwbmg"}},
+    {"file": "Wristwatch_Extruder_BMG/STLs/WW_BMG_Tension_Arm.stl", "color": "primary", "qty": 1, "category": "functional", "when": {"toolhead": "downdraft", "extruder": "wwbmg"}}
+  ]
+}

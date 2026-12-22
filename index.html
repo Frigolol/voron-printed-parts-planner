@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voron Print Planner</title>
+<meta name="description" content="Answer a few questions and download the printed parts for your Voron as 3MF files.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app/style.css">
+<script type="module" src="app/main.js"></script>
+</head>
+<body>
+<header>
+  <h1>Voron Print Planner</h1>
+  <p>Describe your build and download the parts to print, sorted by color.</p>
+</header>
+<main>
+  <div>
+    <section>
+      <label class="title" for="machine">Printer</label>
+      <select id="machine"></select>
+    </section>
+    <form id="questions" onsubmit="return false"></form>
+  </div>
+  <aside aria-label="Your parts">
+    <p class="total"><strong id="total">0</strong> parts to print<br><span id="files"></span></p>
+    <div id="list"></div>
+    <div id="linked"></div>
+    <button id="download" type="button" disabled>Download ZIP</button>
+    <p id="contents">3MF files, PDF parts list and Excel checklist</p>
+    <p id="missing"></p>
+    <div id="progress" hidden><progress id="bar"></progress><p id="step"></p></div>
+    <p id="message" role="status"></p>
+  </aside>
+</main>
+<dialog id="preview" aria-labelledby="part-name">
+  <div class="top"><h2 id="part-name"></h2><button id="close" class="plain" type="button">Close</button></div>
+  <div class="stage">
+    <canvas id="view" tabindex="0" aria-label="3D view. Drag or use the arrow keys to turn the part, + and - to zoom."></canvas>
+    <p id="view-status" role="status"></p>
+  </div>
+  <p class="hint">Drag to turn, scroll or pinch to zoom. One square is 10 mm.</p>
+  <p id="part-info"></p>
+  <div class="steps">
+    <button id="previous" class="plain" type="button">Previous</button>
+    <span id="position"></span>
+    <button id="next" class="plain" type="button">Next</button>
+  </div>
+</dialog>
+<footer>
+  <p>Parts are designed by <a href="https://vorondesign.com">Voron Design</a> (GPL-3.0) and downloaded from their <a href="https://github.com/VoronDesign">official repositories</a>. Extruders, also GPL-3.0: G2SA by <a href="https://github.com/JaredC01/Galileo2">JaredC01</a>, WWBMG by <a href="https://github.com/bythorsthunder/Voron_Mods">bythorsthunder</a>, WWG2 by <a href="https://github.com/tetsu97/WristWatch-G2-Extruder">tetsu97</a>. Sherpa Mini by <a href="https://github.com/Annex-Engineering/Sherpa_Mini-Extruder">Annex Engineering</a>, included with their permission under their <a href="https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement">non-commercial license</a>. This is an independent community tool.</p>
+  <p><a href="https://github.com/Frigolol/voron-print-planner">Source code</a> · <a href="https://github.com/Frigolol/voron-print-planner/issues">Report a mistake</a></p>
+</footer>
+</body>
+</html>
