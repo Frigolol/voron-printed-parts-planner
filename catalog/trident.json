@@ -1,7 +1,12 @@
 {
   "name": "Trident",
-  "partFiles": ["trident-parts.json", "stealthburner.json", "downdraft.json", "g2sa.json", "wwbmg.json", "wwg2.json", "sherpa-mini.json", "tap.json", "chariot.json", "klicky.json", "controllers.json", "ldo-nitehawk.json", "ldo-trident.json", "ldo-voron2.json"],
+  "partFiles": ["trident-parts.json", "stealthburner.json", "downdraft.json", "g2sa.json", "wwbmg.json", "wwg2.json", "sherpa-mini.json", "tap.json", "chariot.json", "klicky.json", "controllers.json", "ldo-nitehawk.json", "ldo-trident.json", "ldo-voron2.json", "formbot.json"],
   "kits": {
+    "formbot": {
+      "answers": {"toolhead": "stealthburner", "mcu": "bigtreetech_manta_m8p", "inlet": "filtered", "deck": "3mm", "carriage": "cartographer", "cable": "umbilical", "chain": "2hole", "endstops": "x_on_carriage"},
+      "remove": ["cable_anchor_umbilical.stl", "[a]_y_bumper.stl", "z_endstop.stl", "rs25_psu_bracket.stl", "wago_221-415_corner_mount.stl", "[a]_z_cover_right.stl",
+        "[a]_mini12864_case_front_insert.stl", "[a]_mini12864_case_hinge.stl", "mini12864_case_front.stl", "mini12864_case_rear.stl", "[a]_btt_knob_light_shield.stl"]
+    },
     "ldo": {
       "answers": {"toolhead": "stealthburner", "hotend": "revo_voron", "mcu": "ldo_leviathan", "inlet": "adamtech", "deck": "4mm", "cable": "chain", "chain": "2hole", "endstops": "microswitch"},
       "options": {"carriage": ["stock", "chariot"]},
@@ -18,8 +23,7 @@
       {"value": "functional", "label": "Functional parts only"}, {"value": "all", "label": "All parts (functional + cosmetic)"}]},
     {"id": "size", "section": "Machine", "label": "Build size", "default": "300", "when": {"scope": "all"}, "options": [
       {"value": "250", "label": "250 mm"}, {"value": "300", "label": "300 mm"}, {"value": "350", "label": "350 mm"}]},
-    {"id": "kit", "section": "Machine", "label": "Kit source", "default": "self",
-      "help": "Formbot gives the same parts as Self-sourced for now.", "options": [
+    {"id": "kit", "section": "Machine", "label": "Kit source", "default": "self", "options": [
       {"value": "ldo", "label": "LDO"}, {"value": "formbot", "label": "Formbot"}, {"value": "self", "label": "Self-sourced"}]},
 
     {"id": "toolhead", "section": "Toolhead", "label": "Toolhead", "default": "stealthburner", "options": [
@@ -34,7 +38,8 @@
       {"value": "phaetus_bmo", "label": "BMO", "group": "Phaetus"},
       {"value": "phaetus_bms6", "label": "BMS 6", "group": "Phaetus"},
       {"value": "phaetus_bms7", "label": "BMS 7", "group": "Phaetus"},
-      {"value": "chube_compact", "label": "Chube Compact", "group": "Other"}]},
+      {"value": "chube_compact", "label": "Chube Compact", "group": "Other"},
+      {"value": "tz_v6", "label": "TZ V6", "group": "Other"}]},
     {"id": "dd_hotend", "section": "Toolhead", "label": "Hotend", "default": "revo_voron", "display": "select", "when": {"toolhead": "downdraft"}, "options": [
       {"value": "revo_voron", "label": "Revo Voron"}, {"value": "revo_volcano", "label": "Revo Voron Volcano"}, {"value": "dragon", "label": "Dragon"}, {"value": "dragon_ace", "label": "Dragon Ace"}, {"value": "dragon_ace_mze", "label": "Dragon Ace + MZE"}, {"value": "dragon_rapido_uhf", "label": "Dragon UHF / Rapido UHF"}, {"value": "rapido_hf", "label": "Rapido HF / Dragon Volcano"}, {"value": "rapido_x", "label": "Rapido X"}, {"value": "goliath", "label": "Goliath / CHC XL"}, {"value": "chube_compact", "label": "Chube Compact"}, {"value": "tz_v6", "label": "TZ-V6 v2"}, {"value": "tricorn_short", "label": "Tricorn Air Short"}, {"value": "tricorn_long", "label": "Tricorn Air Long"}]},
     {"id": "fans", "section": "Toolhead", "label": "Part cooling fans", "default": "4010", "when": {"toolhead": "downdraft"}, "options": [
@@ -80,7 +85,8 @@
       {"value": "3mm", "label": "3 mm"}, {"value": "4mm", "label": "4 mm"}]},
 
     {"id": "carriage", "section": "Carriage and probe", "label": "X carriage", "default": "stock", "options": [
-      {"value": "stock", "label": "Stock"}, {"value": "tap", "label": "Tap"}, {"value": "chariot", "label": "Chariot"}]},
+      {"value": "stock", "label": "Stock"}, {"value": "tap", "label": "Tap"}, {"value": "chariot", "label": "Chariot"},
+      {"value": "cartographer", "label": "Cartographer (Formbot)", "when": {"kit": "formbot"}}]},
     {"id": "tap_sensor", "section": "Carriage and probe", "label": "Tap sensor", "help": "Optional. Keep OptoTap PCB if you are not sure.", "default": "optotap", "when": {"carriage": "tap"}, "options": [
       {"value": "optotap", "label": "OptoTap PCB"}, {"value": "wired", "label": "Wired optical sensor"}, {"value": "d2hw", "label": "Omron D2HW"}]},
     {"id": "chariot_probe", "section": "Carriage and probe", "label": "Chariot probe mount", "default": "eddy_current", "when": {"carriage": "chariot"}, "options": [
@@ -106,6 +112,7 @@
       {"value": "left", "label": "Left"}, {"value": "right", "label": "Right"}]},
 
     {"id": "endstops", "section": "Endstops", "label": "XY endstops", "default": "microswitch", "options": [
-      {"value": "microswitch", "label": "Microswitch"}, {"value": "sensorless", "label": "Sensorless"}]}
+      {"value": "microswitch", "label": "Microswitch"}, {"value": "sensorless", "label": "Sensorless"},
+      {"value": "x_on_carriage", "label": "X on the carriage, Y endstop pod", "when": {"kit": "formbot"}}]}
   ]
 }

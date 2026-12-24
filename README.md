@@ -22,9 +22,10 @@ In PrusaSlicer, open a 3MF and press **A** to arrange the parts on your plates. 
 
 - **Printer:** Voron Trident 250, 300 and 350
 - **Toolheads:** Stealthburner with Clockwork 2.5, Downdraft
-- **Carriages:** stock Trident, Tap, Chariot
+- **Carriages:** Stock, Tap, Chariot, Cartographer (Formbot kit)
+- **Kits:** LDO, Formbot, self-sourced
 
-Planned: Voron 2.4, Voron 0.2, changes specific to LDO and Formbot kits, and mods.
+Planned: Voron 2.4, Voron 0.2 and mods.
 
 This is an independent community tool, not an official Voron Design project. Compare the list with the official manual before you print, and please report mistakes.
 
@@ -70,6 +71,7 @@ The STL files are not stored here. The app downloads them from their authors:
 | [Sherpa Mini](https://github.com/Annex-Engineering/Sherpa_Mini-Extruder) | Annex Engineering | [Annex license](https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement), non-commercial, used with permission |
 | [Klicky Probe](https://github.com/jlas1/Klicky-Probe) | jlas1 | GPL-3.0 |
 | [LDO Voron Trident](https://github.com/MotorDynamicsLab/LDOVoronTrident), [LDO Voron 2](https://github.com/MotorDynamicsLab/LDOVoron2) (LDO kit) | LDO Motors | GPL-3.0 |
+| [Formbot Voron Trident](https://github.com/FORMBOT/Voron-Trident) (Formbot kit) | Formbot | GPL-3.0 |
 | [Nitehawk-SB V2](https://github.com/MotorDynamicsLab/Nitehawk-SB-V2) (LDO kit) | LDO Motors | No public license, used with permission |
 
 The code of this app is under [GPL-3.0](LICENSE).

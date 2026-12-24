@@ -1,0 +1,13 @@
+{
+  "source": {"repo": "FORMBOT/Voron-Trident", "commit": "fd02e50192d01b1c18893f452b67c5f5275fcebb"},
+  "parts": [
+    {"file": "STLs/custom STLs/Cartographer/Cartographer CW2 - 2mm back.3mf", "object": "1", "name": "Cartographer X carriage half 1", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "cartographer"}},
+    {"file": "STLs/custom STLs/Cartographer/Cartographer CW2 - 2mm back.3mf", "object": "2", "name": "Cartographer X carriage half 2", "color": "primary", "qty": 1, "category": "functional", "when": {"carriage": "cartographer"}},
+    {"file": "STLs/custom STLs/Primary/Anchor v2.stl", "name": "Formbot umbilical anchor v2", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}},
+    {"file": "STLs/custom STLs/Primary/cable support rod for CAN.STL", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}},
+    {"file": "STLs/custom STLs/Primary/3-6.STL", "name": "3-in-6 power distributor mount (3-6)", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}},
+    {"file": "STLs/custom STLs/Accent/[a]_z_cover_right.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"kit": "formbot"}},
+    {"file": "STLs/custom STLs/Accent/BTT HDMI5 V1_2 mount bracket_Regular.stl", "color": "accent", "qty": 1, "category": "cosmetic", "when": {"kit": "formbot"}},
+    {"file": "STLs/custom STLs/Accent/BTT HDMI5 V1_2 mount frame_Regular.stl", "color": "accent", "qty": 1, "category": "cosmetic", "when": {"kit": "formbot"}}
+  ]
+}

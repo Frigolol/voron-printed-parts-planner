@@ -1,6 +1,7 @@
 // Downloads the STL files and packs one 3MF per color, a PDF list and an Excel checklist into a single ZIP.
 import { downloadUrl, pageUrl, partName } from "./rules.js";
 import { parseStl } from "./stl.js";
+import { parse3mf } from "./read3mf.js";
 import { make3mf } from "./threemf.js";
 import { makePdf, makeXlsx } from "./lists.js";
 import { makeZip } from "./zip.js";
@@ -20,7 +21,10 @@ async function download(url, read) {
   }
 }
 
-export const loadMesh = (part) => download(downloadUrl(part), async (r) => parseStl(await r.arrayBuffer()));
+export const loadMesh = (part) => download(downloadUrl(part), async (r) => {
+  const data = await r.arrayBuffer();
+  return part.object ? parse3mf(data, part.object) : parseStl(data);
+});
 
 // The PDF and Excel lists, in the same colors and with the same part names as the 3MF files.
 export async function buildLists(prefix, parts, { title = prefix, settings = [] } = {}) {

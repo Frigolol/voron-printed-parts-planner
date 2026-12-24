@@ -1,9 +1,5 @@
-// Reads a binary or ASCII STL. Returns shared vertices (in 1/100000 mm) and triangles.
-
-export function parseStl(buffer) {
-  const view = new DataView(buffer);
-  const count = buffer.byteLength >= 84 ? view.getUint32(80, true) : 0;
-  const binary = count > 0 && buffer.byteLength >= 84 + count * 50;
+// Collects a mesh: shared vertices (in 1/100000 mm) and triangles.
+export function meshBuilder() {
   const vertices = [], triangles = [], known = new Map();
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
 
@@ -25,6 +21,19 @@ export function parseStl(buffer) {
   const triangle = (a, b, c) => {
     if (a !== b && b !== c && a !== c) triangles.push([a, b, c]);
   };
+  const finish = (type) => {
+    if (!triangles.length || !vertices.flat().every(Number.isFinite)) throw new Error(`not a valid ${type} file`);
+    return { vertices, triangles, min, max };
+  };
+  return { vertex, triangle, finish };
+}
+
+// Reads a binary or ASCII STL.
+export function parseStl(buffer) {
+  const view = new DataView(buffer);
+  const count = buffer.byteLength >= 84 ? view.getUint32(80, true) : 0;
+  const binary = count > 0 && buffer.byteLength >= 84 + count * 50;
+  const { vertex, triangle, finish } = meshBuilder();
 
   if (binary) {
     for (let t = 0; t < count; t++) {
@@ -36,6 +45,5 @@ export function parseStl(buffer) {
       .map((m) => vertex(+m[1], +m[2], +m[3]));
     for (let i = 0; i + 2 < found.length; i += 3) triangle(found[i], found[i + 1], found[i + 2]);
   }
-  if (!triangles.length || !vertices.flat().every(Number.isFinite)) throw new Error("not a valid STL file");
-  return { vertices, triangles, min, max };
+  return finish("STL");
 }

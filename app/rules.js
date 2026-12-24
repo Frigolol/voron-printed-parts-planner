@@ -34,6 +34,7 @@ export function activeQuestions(machine, answers) {
   const all = { ...answers, ...kit.answers };
   for (const [id, allowed] of Object.entries(kit.options ?? {}))
     if (!allowed.includes(all[id])) all[id] = allowed[0];
+  // An option can have a "when" too, like a carriage that only exists in one kit.
   // "when": ask the question only in this case. "unless": do not ask it in this case.
   return machine.questions
     .filter((q) => matches(q.when, all) && !(q.unless && matches(q.unless, all)))
@@ -41,7 +42,7 @@ export function activeQuestions(machine, answers) {
       ...q,
       value: all[q.id],
       fixed: q.id in (kit.answers ?? {}),
-      options: kit.options?.[q.id] ? q.options.filter((o) => kit.options[q.id].includes(o.value)) : q.options,
+      options: q.options?.filter((o) => matches(o.when, all) && (kit.options?.[q.id]?.includes(o.value) ?? true)),
     }));
 }
 
@@ -52,9 +53,10 @@ export const missingAnswers = (machine, answers) => activeQuestions(machine, ans
 function wantedParts(machine, answers) {
   // Answers to hidden questions must not have any effect.
   const active = Object.fromEntries(activeQuestions(machine, answers).map((q) => [q.id, q.value]));
-  // "remove": file names of the parts this kit does not need.
+  // "remove": file names of the parts this kit does not need. The kit's own parts always stay,
+  // so it can replace a part by its own version with the same file name.
   const removed = machine.kits?.[active.kit]?.remove ?? [];
-  return machine.parts.filter((p) => !removed.includes(p.file.split("/").pop()) &&
+  return machine.parts.filter((p) => (p.when?.kit === active.kit || !removed.includes(p.file.split("/").pop())) &&
     (p.category !== "cosmetic" || active.scope === "all") && matches(p.when, active));
 }
 
@@ -66,7 +68,7 @@ export const linkedParts = (machine, answers) => wantedParts(machine, answers).f
 export function partName(part) {
   if (part.name) return part.name; // for files whose own name says too little, like "mount.stl"
   return part.file.split("/").pop()
-    .replace(/^\[[a-z]\]_/i, "").replace(/(_x\d+)?(_rev\w+)?\.stl$/i, "").replace(/_/g, " ");
+    .replace(/^\[[a-z]\]_/i, "").replace(/(_x\d+)?(_rev(?!o)\w+)?\.stl$/i, "").replace(/_/g, " ");
 }
 
 const encodePath = (p) => p.split("/").map(encodeURIComponent).join("/");

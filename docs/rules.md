@@ -20,7 +20,7 @@ Every question of the app, its answers, and the parts that depend on it. ⭐ mar
 - The LDO kit has a BigTreeTech touchscreen: with "All parts", `mount` and `[a]_faceplate` from "BTT Pi TFT4.3 Mount" in MotorDynamicsLab/LDOVoronTrident replace the mini12864 parts (`[a]_mini12864_case_front_insert`, `[a]_mini12864_case_hinge`, `mini12864_case_front`, `mini12864_case_rear`, `[a]_btt_knob_light_shield`).
 - Added for LDO with "All parts": `handlebar_spacer_x4` (4 pieces) from MotorDynamicsLab/LDOVoron2.
 - Not included from the LDO repository: `power_inlet_1.2mm`, `ldo_z_cable_anchor`, `ldo_deck_wire_cover_right`, `bed_wago_mount`.
-- **Formbot**: to be defined, same parts as Self-sourced for now.
+- **Formbot**: fixed answers, not asked: Stealthburner + Clockwork 2.5, Manta M8P, Filtered inlet, 3 mm deck supports, Formbot's own Cartographer X carriage (2 halves, from its 3MF file; no Stock, Tap, Chariot or Klicky). Hotend stays free. No Raspberry Pi question (Manta). Umbilical with Formbot's `Anchor v2` instead of `cable_anchor_umbilical`; 2-hole parts for the Z chain. X endstop on the carriage and Y endstop pod: `[a]_xy_right` + `[a]_y_endstop_pod`, no `[a]_xy_right_d2f`, `[a]_d2f_cover` or `[a]_y_bumper`. Not printed: `z_endstop` (the Cartographer replaces it), `rs25_psu_bracket` (no 5 V supply) and `wago_221-415_corner_mount` (the 3-in-6 distributor replaces it; `wago_221-412_mount` stays). Added: `cable support rod for CAN` and `3-6`, the power distributor mount (functional). Formbot's own `[a]_z_cover_right` replaces the official one. 5" HDMI screen (bracket + frame, accent, cosmetic) instead of the mini12864 parts and `[a]_btt_knob_light_shield`.
 
 ## 2. Toolhead
 
@@ -28,7 +28,7 @@ Every question of the app, its answers, and the parts that depend on it. ⭐ mar
 
 *With Stealthburner*
 
-**Q6 — Hotend?** ⭐ Revo Voron · Revo Micro · Revo Six / V6 · Dragon · Rapido · Rapido V2 · BMO · BMS 6 · BMS 7 · Chube Compact
+**Q6 — Hotend?** ⭐ Revo Voron · Revo Micro · Revo Six / V6 · Dragon · Rapido · Rapido V2 · BMO · BMS 6 · BMS 7 · Chube Compact · TZ V6 (uses the Dragon parts)
 
 *With Downdraft (no Stealthburner or Clockwork 2.5 parts)*
 
