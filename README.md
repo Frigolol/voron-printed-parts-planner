@@ -23,7 +23,7 @@ In PrusaSlicer, open a 3MF and press **A** to arrange the parts on your plates. 
 - **Printers:** Voron Trident 250, 300 and 350, Voron 0.2
 - **Trident toolheads:** Stealthburner with Clockwork 2.5, Downdraft
 - **Trident carriages:** Stock, Tap, Chariot, Cartographer (Formbot kit)
-- **Kits:** LDO, Formbot, self-sourced (Voron 0.2: self-sourced only for now)
+- **Kits:** LDO, Formbot, self-sourced (Voron 0.2: LDO and self-sourced for now)
 
 Planned: Voron 2.4 and mods.
 
@@ -70,9 +70,9 @@ The STL files are not stored here. The app downloads them from their authors:
 | [WristWatch G2](https://github.com/tetsu97/WristWatch-G2-Extruder) | tetsu97 | GPL-3.0 |
 | [Sherpa Mini](https://github.com/Annex-Engineering/Sherpa_Mini-Extruder) | Annex Engineering | [Annex license](https://github.com/Annex-Engineering/ANNEX-Engineering-License-Agreement), non-commercial, used with permission |
 | [Klicky Probe](https://github.com/jlas1/Klicky-Probe) | jlas1 | GPL-3.0 |
-| [LDO Voron Trident](https://github.com/MotorDynamicsLab/LDOVoronTrident), [LDO Voron 2](https://github.com/MotorDynamicsLab/LDOVoron2) (LDO kit) | LDO Motors | GPL-3.0 |
+| [LDO Voron Trident](https://github.com/MotorDynamicsLab/LDOVoronTrident), [LDO Voron 2](https://github.com/MotorDynamicsLab/LDOVoron2), [LDO Voron 0](https://github.com/MotorDynamicsLab/LDOVoron0) (LDO kits; its Stealth Bed is a remix of [Stealth Bed Front](https://github.com/MapleLeafMakers/Stealth_Bed_Front) by MapleLeafMakers) | LDO Motors | GPL-3.0 |
 | [Formbot Voron Trident](https://github.com/FORMBOT/Voron-Trident) (Formbot kit) | Formbot | GPL-3.0 |
 | [Kirigami bed](https://github.com/christophmuellerorg/voron_0_kirigami_bed) (Voron 0.2) | christophmuellerorg | GPL-3.0 |
-| [Nitehawk-SB V2](https://github.com/MotorDynamicsLab/Nitehawk-SB-V2) (LDO kit) | LDO Motors | No public license, used with permission |
+| [Nitehawk-SB V2](https://github.com/MotorDynamicsLab/Nitehawk-SB-V2), [Picobilical](https://github.com/MotorDynamicsLab/LDO-Picobilical) (LDO kits) | LDO Motors | No public license, used with permission |
 
 The code of this app is under [GPL-3.0](LICENSE).

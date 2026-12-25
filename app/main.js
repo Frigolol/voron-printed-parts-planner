@@ -1,4 +1,4 @@
-import { activeQuestions, answerLabel, defaults, linkedParts, loadCatalog, missingAnswers, pageUrl, partName, selectParts, visibleQuestions } from "./rules.js";
+import { activeQuestions, answerLabel, linkedParts, loadCatalog, missingAnswers, pageUrl, partName, selectParts, visibleQuestions } from "./rules.js";
 import { buildZip, COLORS, loadMesh } from "./build.js";
 import { createViewer } from "./viewer.js";
 
@@ -137,7 +137,8 @@ async function preview(part) {
 
 async function onDownload() {
   // The size is only asked, and only matters, when cosmetic parts are included. Some printers have neither question.
-  const variant = answers.scope === "functional" ? "functional" : answers.size;
+  const active = Object.fromEntries(activeQuestions(machine, answers).map((q) => [q.id, q.value]));
+  const variant = active.scope === "functional" ? "functional" : active.size;
   const prefix = variant ? `${machine.name}_${variant}` : machine.name;
   const parts = selectParts(machine, answers);
   busy = true;
@@ -166,7 +167,7 @@ async function onDownload() {
 
 try {
   catalog = await loadCatalog();
-  const pick = (m) => { machine = m; answers = defaults(m); render(); };
+  const pick = (m) => { machine = m; answers = {}; render(); };
   $("machine").append(...catalog.machines.map((m) => el("option", { value: m.id, textContent: m.label })),
     ...catalog.comingSoon.map((n) => el("option", { disabled: true, textContent: `${n} (coming later)` })));
   $("machine").onchange = (e) => pick(catalog.machines.find((m) => m.id === e.target.value));

@@ -1,0 +1,13 @@
+{
+  "source": {"repo": "MotorDynamicsLab/LDOVoron0", "commit": "4c543a41f25372adbd4c650e5aab1d722c46461a"},
+  "parts": [
+    {"file": "STLs/Kirigami/Kirigami_LDO_Breakout_Mount.stl", "name": "Kirigami LDO breakout mount", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/Kirigami/Stealth_Bed_Main_Body.stl", "name": "Stealth bed main body", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/Kirigami/[c]_Stealth_Bed_Diffuser.stl", "name": "Stealth bed diffuser", "color": "clear", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/Mornsun_PSU_Cover/Mornsun_PSU_Cover.stl", "name": "Mornsun PSU cover", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/Power_Inlet/V02R1_Mains_Inlet Foot_1_2mm.stl", "name": "Foot rear left inlet 1.2 mm", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/Detachable_Spool_Holder/Spool_Holder.stl", "name": "Detachable spool holder", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/Detachable_Spool_Holder/Spool_Holder_Mount.stl", "name": "Detachable spool holder mount", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/RPi_Zero_USB_Expander_Mount/RPi_Zero_USB_Expander_Mount.stl", "name": "RPi Zero USB expander mount", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo", "host": "rpi_zero"}}
+  ]
+}

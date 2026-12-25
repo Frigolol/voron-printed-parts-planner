@@ -1,0 +1,7 @@
+{
+  "source": {"repo": "MotorDynamicsLab/LDO-Picobilical", "commit": "83ec071b5bc8fe0aa1816f6532ac2abcc5fb6dba", "author": "LDO Motors", "license": "Copyright LDO Motors, included with permission"},
+  "parts": [
+    {"file": "STLs/frame_cover_plate.stl", "name": "Picobilical frame cover plate", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}},
+    {"file": "STLs/toolhead_spacer_v02.stl", "name": "Picobilical toolhead spacer", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "ldo"}}
+  ]
+}

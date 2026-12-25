@@ -27,14 +27,19 @@ function matches(when, answers) {
 }
 
 // Every question that applies, with its value. A kit (see "kits" in the machine file) can
-// answer a question itself ("answers") or keep only some of its options ("options").
-// The user's own answers are left alone, so they come back when another kit is chosen.
+// answer a question itself ("answers"), keep only some of its options ("options") or change
+// what is chosen at first ("defaults"). The user's own answers are left alone, so they come
+// back when another kit is chosen.
 export function activeQuestions(machine, answers) {
-  const kit = machine.kits?.[answers.kit] ?? {};
-  const all = { ...answers, ...kit.answers };
+  const standard = defaults(machine);
+  const kit = machine.kits?.[answers.kit ?? standard.kit] ?? {};
+  const first = { ...standard, ...kit.defaults };
+  const all = { ...first, ...answers, ...kit.answers };
   for (const [id, allowed] of Object.entries(kit.options ?? {}))
     if (!allowed.includes(all[id])) all[id] = allowed[0];
   // An option can have a "when" too, like a carriage that only exists in one kit.
+  for (const q of machine.questions)
+    if (q.options?.some((o) => o.value === all[q.id] && !matches(o.when, all))) all[q.id] = first[q.id];
   // "when": ask the question only in this case. "unless": do not ask it in this case.
   return machine.questions
     .filter((q) => matches(q.when, all) && !(q.unless && matches(q.unless, all)))
