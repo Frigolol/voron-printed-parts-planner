@@ -136,8 +136,9 @@ async function preview(part) {
 }
 
 async function onDownload() {
-  // The size is only asked, and only matters, when cosmetic parts are included.
-  const prefix = `${machine.name}_${answers.scope === "all" ? answers.size : "functional"}`;
+  // The size is only asked, and only matters, when cosmetic parts are included. Some printers have neither question.
+  const variant = answers.scope === "functional" ? "functional" : answers.size;
+  const prefix = variant ? `${machine.name}_${variant}` : machine.name;
   const parts = selectParts(machine, answers);
   busy = true;
   $("message").textContent = "";

@@ -1,0 +1,8 @@
+{
+  "source": {"repo": "christophmuellerorg/voron_0_kirigami_bed", "commit": "70f0d9dc6186b6221332fb10eb46427437c7602d"},
+  "parts": [
+    {"file": "STL/VORON_v0.2_stealth_nut_block.stl", "name": "Kirigami stealth nut block", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}},
+    {"file": "STL/VORON_v0.2_stealth_chain_mount.stl", "name": "Kirigami stealth chain mount", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}},
+    {"file": "STL/VORON_v0.2_stealth_wire_guide.stl", "name": "Kirigami stealth wire guide", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}}
+  ]
+}

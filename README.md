@@ -20,12 +20,12 @@ In PrusaSlicer, open a 3MF and press **A** to arrange the parts on your plates. 
 
 ## Supported today
 
-- **Printer:** Voron Trident 250, 300 and 350
-- **Toolheads:** Stealthburner with Clockwork 2.5, Downdraft
-- **Carriages:** Stock, Tap, Chariot, Cartographer (Formbot kit)
-- **Kits:** LDO, Formbot, self-sourced
+- **Printers:** Voron Trident 250, 300 and 350, Voron 0.2
+- **Trident toolheads:** Stealthburner with Clockwork 2.5, Downdraft
+- **Trident carriages:** Stock, Tap, Chariot, Cartographer (Formbot kit)
+- **Kits:** LDO, Formbot, self-sourced (Voron 0.2: self-sourced only for now)
 
-Planned: Voron 2.4, Voron 0.2 and mods.
+Planned: Voron 2.4 and mods.
 
 This is an independent community tool, not an official Voron Design project. Compare the list with the official manual before you print, and please report mistakes.
 
@@ -37,7 +37,7 @@ This is an independent community tool, not an official Voron Design project. Com
 
 All Voron knowledge is in the `catalog` folder. You do not need to touch the code.
 
-- `catalog/trident.json` holds the questions, their answers and the list of part files.
+- `catalog/trident.json` (Trident) and `catalog/v02.json` (Voron 0.2) hold the questions, their answers and the list of part files.
 - The other files hold the parts of one source each:
 
 ```json
@@ -54,7 +54,7 @@ All Voron knowledge is in the `catalog` folder. You do not need to touch the cod
 
 Each source has a fixed `commit`, so a change in the original repository never changes the results by surprise. To update a source, change its `commit` and check the parts.
 
-Every question and rule is described in [docs/rules.md](docs/rules.md).
+Every question and rule is described in [docs/rules.md](docs/rules.md) (Trident) and [docs/rules-v0.2.md](docs/rules-v0.2.md).
 
 To try your changes, run `python -m http.server` in this folder and open http://localhost:8000.
 
@@ -72,6 +72,7 @@ The STL files are not stored here. The app downloads them from their authors:
 | [Klicky Probe](https://github.com/jlas1/Klicky-Probe) | jlas1 | GPL-3.0 |
 | [LDO Voron Trident](https://github.com/MotorDynamicsLab/LDOVoronTrident), [LDO Voron 2](https://github.com/MotorDynamicsLab/LDOVoron2) (LDO kit) | LDO Motors | GPL-3.0 |
 | [Formbot Voron Trident](https://github.com/FORMBOT/Voron-Trident) (Formbot kit) | Formbot | GPL-3.0 |
+| [Kirigami bed](https://github.com/christophmuellerorg/voron_0_kirigami_bed) (Voron 0.2) | christophmuellerorg | GPL-3.0 |
 | [Nitehawk-SB V2](https://github.com/MotorDynamicsLab/Nitehawk-SB-V2) (LDO kit) | LDO Motors | No public license, used with permission |
 
 The code of this app is under [GPL-3.0](LICENSE).

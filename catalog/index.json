@@ -1,6 +1,7 @@
 {
   "machines": [
-    {"id": "trident", "label": "Voron Trident", "file": "trident.json"}
+    {"id": "trident", "label": "Voron Trident", "file": "trident.json"},
+    {"id": "v02", "label": "Voron 0.2", "file": "v02.json"}
   ],
-  "comingSoon": ["Voron 2.4", "Voron 0.2"]
+  "comingSoon": ["Voron 2.4"]
 }
