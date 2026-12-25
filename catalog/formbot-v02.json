@@ -1,0 +1,6 @@
+{
+  "source": {"repo": "Frigolol/voron-printed-parts-planner", "commit": "main", "local": true, "author": "Formbot", "license": "Copyright Formbot, included with permission"},
+  "parts": [
+    {"file": "parts/formbot-v02/BTT_Pi_Bracket.stl", "name": "BTT Pi bracket", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}}
+  ]
+}

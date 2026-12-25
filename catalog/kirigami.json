@@ -3,6 +3,8 @@
   "parts": [
     {"file": "STL/VORON_v0.2_stealth_nut_block.stl", "name": "Kirigami stealth nut block", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}},
     {"file": "STL/VORON_v0.2_stealth_chain_mount.stl", "name": "Kirigami stealth chain mount", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}},
-    {"file": "STL/VORON_v0.2_stealth_wire_guide.stl", "name": "Kirigami stealth wire guide", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}}
+    {"file": "STL/VORON_v0.2_stealth_wire_guide.stl", "name": "Kirigami stealth wire guide", "color": "primary", "qty": 1, "category": "functional", "when": {"bed": "kirigami"}},
+    {"file": "STL/VORON_v0.2_stealth_chain_mount_5mm_spacer.stl", "name": "Kirigami stealth chain mount 5 mm spacer", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}},
+    {"file": "STL/VORON_v0.2_belt_chain_mount.stl", "name": "Kirigami belt chain mount", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}}
   ]
 }

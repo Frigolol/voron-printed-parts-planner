@@ -1,7 +1,12 @@
 {
   "name": "V0.2",
-  "partFiles": ["v02-parts.json", "kirigami.json", "ldo-v02.json", "ldo-picobilical.json"],
+  "partFiles": ["v02-parts.json", "kirigami.json", "ldo-v02.json", "ldo-picobilical.json", "umbilical.json", "formbot-v02.json"],
   "kits": {
+    "formbot": {
+      "answers": {"bed": "kirigami", "hotend_mount": "fan_saver", "mcu": "skr_pico", "host": "btt_pi", "filament_sensor": "yes", "display": "yes"},
+      "options": {"hotend": ["tz_v6", "dragon"]},
+      "remove": ["Strain_Relief_Body_x1.stl"]
+    },
     "ldo": {
       "answers": {"bed": "kirigami", "hotend": "revo_voron", "hotend_mount": "fan_saver", "mcu": "skr_pico", "filament_sensor": "yes"},
       "defaults": {"display": "no"},
@@ -9,12 +14,12 @@
     }
   },
   "questions": [
-    {"id": "kit", "section": "Machine", "label": "Kit source", "default": "self", "help": "Formbot gives the same parts as Self-sourced for now.", "options": [{"value": "ldo", "label": "LDO"}, {"value": "formbot", "label": "Formbot"}, {"value": "self", "label": "Self-sourced"}]},
+    {"id": "kit", "section": "Machine", "label": "Kit source", "default": "self", "options": [{"value": "ldo", "label": "LDO"}, {"value": "formbot", "label": "Formbot"}, {"value": "self", "label": "Self-sourced"}]},
     {"id": "bed", "section": "Machine", "label": "Bed frame", "default": "standard", "options": [{"value": "standard", "label": "Standard"}, {"value": "kirigami", "label": "Kirigami (bent metal)"}]},
-    {"id": "hotend", "section": "Toolhead", "label": "Hotend", "default": "revo_voron", "display": "select", "options": [{"value": "revo_voron", "label": "Revo Voron", "group": "E3D"}, {"value": "dragon", "label": "Dragon", "group": "Phaetus"}, {"value": "phaetus_bmo", "label": "Dragonfly BMO", "group": "Phaetus"}, {"value": "phaetus_bms7", "label": "Dragonfly BMS 7", "group": "Phaetus"}, {"value": "creality_spider", "label": "Creality Spider", "group": "Other"}, {"value": "creality_spider_pro", "label": "Creality Spider Pro", "group": "Other"}, {"value": "bambu_x1c", "label": "Bambu X1C", "group": "Other"}, {"value": "drop_effect_xg", "label": "Drop Effect XG", "group": "Other"}, {"value": "formbot", "label": "Formbot", "group": "Other"}, {"value": "tz_e3", "label": "TZ-E3", "group": "Other"}, {"value": "microswiss", "label": "MicroSwiss All Metal", "group": "Other"}]},
+    {"id": "hotend", "section": "Toolhead", "label": "Hotend", "default": "revo_voron", "display": "select", "options": [{"value": "revo_voron", "label": "Revo Voron", "group": "E3D"}, {"value": "dragon", "label": "Dragon", "group": "Phaetus"}, {"value": "phaetus_bmo", "label": "Dragonfly BMO", "group": "Phaetus"}, {"value": "phaetus_bms7", "label": "Dragonfly BMS 7", "group": "Phaetus"}, {"value": "creality_spider", "label": "Creality Spider", "group": "Other"}, {"value": "creality_spider_pro", "label": "Creality Spider Pro", "group": "Other"}, {"value": "bambu_x1c", "label": "Bambu X1C", "group": "Other"}, {"value": "drop_effect_xg", "label": "Drop Effect XG", "group": "Other"}, {"value": "formbot", "label": "Formbot", "group": "Other"}, {"value": "tz_e3", "label": "TZ-E3", "group": "Other"}, {"value": "tz_v6", "label": "TZ V6", "group": "Other", "when": {"kit": "formbot"}}, {"value": "microswiss", "label": "MicroSwiss All Metal", "group": "Other"}]},
     {"id": "hotend_mount", "section": "Toolhead", "label": "Hotend mount", "default": "fan_saver", "unless": {"hotend": ["creality_spider", "creality_spider_pro", "tz_e3", "microswiss"]}, "options": [{"value": "fan_saver", "label": "Fan Saver"}, {"value": "standard", "label": "Standard"}]},
     {"id": "mcu", "section": "Electronics", "label": "Main controller (MCU)", "default": "skr_pico", "display": "select", "options": [{"value": "skr_pico", "label": "SKR Pico", "group": "BIGTREETECH"}, {"value": "skr_mini_e3_v3", "label": "SKR Mini E3 V3", "group": "BIGTREETECH"}, {"value": "skr_3", "label": "SKR 3", "group": "BIGTREETECH"}, {"value": "skr_3_ez", "label": "SKR 3 EZ", "group": "BIGTREETECH"}, {"value": "manta_m4p", "label": "Manta M4P", "group": "BIGTREETECH"}, {"value": "fly_gemini_v2", "label": "Fly Gemini V2", "group": "Mellow"}]},
-    {"id": "host", "section": "Electronics", "label": "Host computer", "default": "rpi", "unless": {"mcu": "manta_m4p"}, "options": [{"value": "rpi_zero", "label": "Raspberry Pi Zero 2W with LDO USB expander", "when": {"kit": "ldo"}}, {"value": "rpi", "label": "Raspberry Pi"}, {"value": "none", "label": "None / built into the MCU"}]},
+    {"id": "host", "section": "Electronics", "label": "Host computer", "default": "rpi", "unless": {"mcu": "manta_m4p"}, "options": [{"value": "rpi_zero", "label": "Raspberry Pi Zero 2W with LDO USB expander", "when": {"kit": "ldo"}}, {"value": "rpi", "label": "Raspberry Pi"}, {"value": "btt_pi", "label": "BTT Pi", "when": {"kit": "formbot"}}, {"value": "none", "label": "None / built into the MCU"}]},
     {"id": "filament_sensor", "section": "Filament and display", "label": "Filament runout sensor", "default": "yes", "options": [{"value": "yes", "label": "Yes"}, {"value": "no", "label": "No"}]},
     {"id": "display", "section": "Filament and display", "label": "Display", "default": "yes", "options": [{"value": "yes", "label": "Yes"}, {"value": "no", "label": "No"}]}
   ]

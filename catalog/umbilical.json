@@ -1,0 +1,7 @@
+{
+  "source": {"repo": "VoronDesign/Voron-Hardware", "commit": "5e5fca5761380576a8bb77f7301cdee90afa0e6e"},
+  "parts": [
+    {"file": "V0-Umbilical/STLs/V0.2/V0.2_Toolhead_PCB_Mount.STL", "name": "Umbilical toolhead PCB mount", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}},
+    {"file": "V0-Umbilical/STLs/FramePCBCover.STL", "name": "Umbilical frame PCB cover", "color": "primary", "qty": 1, "category": "functional", "when": {"kit": "formbot"}}
+  ]
+}

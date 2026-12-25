@@ -81,7 +81,7 @@
     {"file": "STLs/Skirts/Side_Skirt_x2.STL", "color": "primary", "qty": 2, "category": "functional"},
     {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Bambu_X1C.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": "bambu_x1c", "hotend_mount": "fan_saver"}},
     {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Creality_Spider.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": "creality_spider"}},
-    {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Dragon.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": "dragon", "hotend_mount": "fan_saver"}},
+    {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Dragon.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": ["dragon", "tz_v6"], "hotend_mount": "fan_saver"}},
     {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Dragonfly_BMO.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": "phaetus_bmo", "hotend_mount": "fan_saver"}},
     {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Dragonfly_BMS_7_FINS.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": "phaetus_bms7", "hotend_mount": "fan_saver"}},
     {"file": "STLs/Toolheads/Hotend_Mounts/Fan_Saver/[a]_FS_Hotend_Mount_Drop_Effect_XG.stl", "color": "accent", "qty": 1, "category": "functional", "when": {"hotend": "drop_effect_xg", "hotend_mount": "fan_saver"}},

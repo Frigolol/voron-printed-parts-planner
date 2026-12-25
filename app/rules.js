@@ -77,7 +77,8 @@ export function partName(part) {
 }
 
 const encodePath = (p) => p.split("/").map(encodeURIComponent).join("/");
-export const downloadUrl = (p) =>
+// Parts that no other repository offers are kept in this one, in /parts ("local": true).
+export const downloadUrl = (p) => p.source.local ? encodePath(p.file) :
   `https://raw.githubusercontent.com/${p.source.repo}/${p.source.commit}/${encodePath(p.file)}`;
 export const pageUrl = (p) =>
   `https://github.com/${p.source.repo}/blob/${p.source.commit}/${encodePath(p.file)}`;

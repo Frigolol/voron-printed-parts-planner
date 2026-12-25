@@ -23,7 +23,7 @@ In PrusaSlicer, open a 3MF and press **A** to arrange the parts on your plates. 
 - **Printers:** Voron Trident 250, 300 and 350, Voron 0.2
 - **Trident toolheads:** Stealthburner with Clockwork 2.5, Downdraft
 - **Trident carriages:** Stock, Tap, Chariot, Cartographer (Formbot kit)
-- **Kits:** LDO, Formbot, self-sourced (Voron 0.2: LDO and self-sourced for now)
+- **Kits:** LDO, Formbot, self-sourced
 
 Planned: Voron 2.4 and mods.
 
@@ -64,7 +64,7 @@ The STL files are not stored here. The app downloads them from their authors:
 
 | Parts | Author | License |
 |---|---|---|
-| [Trident](https://github.com/VoronDesign/Voron-Trident), [Stealthburner](https://github.com/VoronDesign/Voron-Stealthburner), [Tap](https://github.com/VoronDesign/Voron-Tap), [Chariot](https://github.com/VoronDesign/voron-chariot), [Downdraft](https://github.com/VoronDesign/voron-downdraft), [controller mounts](https://github.com/VoronDesign/Voron-Parts) | Voron Design | GPL-3.0 |
+| [Trident](https://github.com/VoronDesign/Voron-Trident), [Stealthburner](https://github.com/VoronDesign/Voron-Stealthburner), [Tap](https://github.com/VoronDesign/Voron-Tap), [Chariot](https://github.com/VoronDesign/voron-chariot), [Downdraft](https://github.com/VoronDesign/voron-downdraft), [controller mounts](https://github.com/VoronDesign/Voron-Parts), [V0 umbilical](https://github.com/VoronDesign/Voron-Hardware/tree/main/V0-Umbilical) | Voron Design | GPL-3.0 |
 | [Galileo 2 Standalone](https://github.com/JaredC01/Galileo2) | JaredC01 | GPL-3.0 |
 | [Wristwatch BMG](https://github.com/bythorsthunder/Voron_Mods) | bythorsthunder | GPL-3.0 |
 | [WristWatch G2](https://github.com/tetsu97/WristWatch-G2-Extruder) | tetsu97 | GPL-3.0 |
@@ -74,5 +74,6 @@ The STL files are not stored here. The app downloads them from their authors:
 | [Formbot Voron Trident](https://github.com/FORMBOT/Voron-Trident) (Formbot kit) | Formbot | GPL-3.0 |
 | [Kirigami bed](https://github.com/christophmuellerorg/voron_0_kirigami_bed) (Voron 0.2) | christophmuellerorg | GPL-3.0 |
 | [Nitehawk-SB V2](https://github.com/MotorDynamicsLab/Nitehawk-SB-V2), [Picobilical](https://github.com/MotorDynamicsLab/LDO-Picobilical) (LDO kits) | LDO Motors | No public license, used with permission |
+| [BTT Pi bracket](parts/formbot-v02) (Formbot kit, Voron 0.2) | Formbot | No public license, used with permission |
 
 The code of this app is under [GPL-3.0](LICENSE).

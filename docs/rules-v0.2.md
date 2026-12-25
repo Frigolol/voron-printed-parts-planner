@@ -5,8 +5,7 @@
 ## 1. Machine
 
 **Q1 — Kit source?** LDO · Formbot · ⭐ Self-sourced
-- Formbot: to be defined, same parts as Self-sourced for now.
-- LDO: see "LDO kit" below.
+- LDO and Formbot: see "LDO kit" and "Formbot kit" below.
 
 **Q2 — Bed frame?** ⭐ Standard · Kirigami (bent metal)
 - Standard: `Front_Bed_Mount`, `Rear_Bed_Mount_Left`, `Rear_Bed_Mount_Right`, `Drag_Chain_Spacer`, `T8_Nut_Block`
@@ -51,3 +50,14 @@ Source: LDO printed parts guide (V0.2-S1 Rev. A) and the LDOVoron0 repository, V
 - **Added with the Raspberry Pi Zero 2W:** `RPi_Zero_USB_Expander_Mount`
 - **Replaced:** `PSU_Cover` by `Mornsun_PSU_Cover`, `Foot_Rear_Left_Inlet` by the 1.2 mm inlet foot, `Spool_Holder` by the detachable spool holder (2 parts)
 - **Not included:** low profile DIN mounts, name plate, No-drop nuts, slide-in nut support, Kirigami bed spacers, 5 mm chain spacer.
+
+## Formbot kit
+
+Source: Formbot product page and printed parts archive, V0.2 R1.
+
+- **Set by the kit:** Kirigami bed, Fan Saver mount, SKR Pico, BTT Pi, filament runout sensor, display.
+- **Still asked:** hotend, ⭐ TZ V6 or Dragon. Both use the Dragon mount.
+- **Removed:** `Strain_Relief_Body`. `Strain_Relief_Spacer` x2 stays.
+- **Added, all primary:** `V0.2_Toolhead_PCB_Mount`, `FramePCBCover`, `stealth_chain_mount_5mm_spacer`, `belt_chain_mount`, `BTT_Pi_Bracket` (instead of the Raspberry Pi mount)
+- The BTT Pi bracket is stored in `parts/formbot-v02`, because Formbot only offers it in an archive.
+- **Kept, although Formbot's archive does not contain them:** `M2_Nut_Adapter_Rotated` x5, `9mm_Spacer` x6, `Cable_Tie`, `Display_Diffuser`
