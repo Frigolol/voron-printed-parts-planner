@@ -2,7 +2,7 @@
 
 export async function loadCatalog(base = "catalog/") {
   const get = async (f) => {
-    const r = await fetch(base + f);
+    const r = await fetch(base + f, { cache: "no-cache" }); // always the latest version
     if (!r.ok) throw new Error(`Could not load ${f} (${r.status})`);
     return r.json();
   };

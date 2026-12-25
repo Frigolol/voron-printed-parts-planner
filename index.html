@@ -7,7 +7,28 @@
 <meta name="description" content="Answer a few questions and download the printed parts for your Voron as 3MF files.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="app/style.css">
-<script type="module" src="app/main.js"></script>
+<script type="module">
+  // GitHub Pages lets browsers reuse old copies for 10 minutes. Ask for newer ones before
+  // starting, so that a page never mixes old and new files. List every file of /app here.
+  const files = ["style.css", "main.js", "rules.js", "build.js", "stl.js", "read3mf.js", "threemf.js", "lists.js", "zip.js", "viewer.js"];
+  const refresh = async (url) => {
+    const r = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout(5000) });
+    await r.arrayBuffer();
+    return r.headers.get("last-modified");
+  };
+  try {
+    const [latest] = await Promise.all([refresh(location.href.split("#")[0]), ...files.map((f) => refresh(`app/${f}`))]);
+    // This page itself is an old copy: load it again, once.
+    if (Date.parse(latest) > Date.parse(document.lastModified) && sessionStorage.getItem("reloaded") !== latest) {
+      sessionStorage.setItem("reloaded", latest);
+      location.reload();
+      await new Promise(() => {});
+    }
+    const style = document.querySelector("link[rel=stylesheet]");
+    style.href = style.href;
+  } catch { /* No connection or no storage: start with the copies we have. */ }
+  await import("./app/main.js");
+</script>
 </head>
 <body>
 <header>
